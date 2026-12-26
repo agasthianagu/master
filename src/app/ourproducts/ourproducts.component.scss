@@ -1,0 +1,251 @@
+.products-section {
+  text-align: center;
+  background: linear-gradient(180deg, #f2fcf6 0%, #d8f5e3 100%);
+  padding: 100px 0;
+
+  .title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #14532d;
+    margin-bottom: 40px;
+    position: relative;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .carousel {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 24px;
+    position: relative;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+    background: #fff;
+
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+    }
+
+    .carousel-item {
+      min-width: 100%;
+
+      .product-card {
+        width: 100%;
+        height: 480px;
+        position: relative;
+
+        .image-container {
+          height: 100%;
+          overflow: hidden;
+          border-radius: 20px;
+          position: relative;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.8s ease, filter 0.4s ease;
+          }
+
+          .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.5s ease;
+            padding: 20px;
+
+            h2 {
+              font-size: 1.8rem;
+              margin-bottom: 10px;
+            }
+
+            p {
+              font-size: 1rem;
+              margin-bottom: 20px;
+            }
+
+            .explore-btn {
+              padding: 10px 25px;
+              background: #22c55e;
+              border: none;
+              border-radius: 30px;
+              color: #fff;
+              font-weight: 600;
+              transition: background 0.3s, transform 0.3s;
+
+              &:hover {
+                background: #15803d;
+                transform: scale(1.05);
+              }
+            }
+          }
+
+          &:hover img {
+            transform: scale(1.15);
+            filter: brightness(0.8);
+          }
+
+          &:hover .overlay {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  .carousel-dots {
+    margin-top: 25px;
+
+    span {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      border-radius: 50%;
+      background: #a7e3b1;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+
+      &.active {
+        background: #22c55e;
+        transform: scale(1.3);
+      }
+    }
+  }
+}
+
+/* 🌟 Features Section */
+.features-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #ffffff;
+
+  h2 {
+    font-size: 2.2rem;
+    color: #14532d;
+    margin-bottom: 50px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    justify-content: center;
+
+    .feature-card {
+      background: #f0fdf4;
+      padding: 30px;
+      border-radius: 16px;
+      transition: transform 0.4s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+
+      i {
+        font-size: 2.5rem;
+        color: #16a34a;
+        margin-bottom: 15px;
+      }
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+}
+
+/* 🌿 Impact */
+.impact {
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+  padding: 80px 20px;
+  text-align: center;
+
+  h2 {
+    font-size: 2.2rem;
+    color: #14532d;
+    margin-bottom: 40px;
+  }
+
+  .impact-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3rem;
+
+    div {
+      h3 {
+        font-size: 2.5rem;
+        color: #16a34a;
+        font-weight: 700;
+      }
+
+      p {
+        font-size: 1rem;
+        color: #333;
+      }
+    }
+  }
+}
+
+/* 💬 Testimonials */
+.testimonials {
+  background: #fff;
+  text-align: center;
+  padding: 80px 20px;
+
+  h2 {
+    font-size: 2.2rem;
+    color: #14532d;
+    margin-bottom: 50px;
+  }
+
+  .testimonial-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+
+    .testimonial {
+      background: #f9f9f9;
+      padding: 25px 35px;
+      border-radius: 18px;
+      max-width: 320px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.4s ease;
+
+      p {
+        font-style: italic;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      h4 {
+        color: #16a34a;
+        font-weight: 600;
+      }
+
+      &:hover {
+        transform: translateY(-8px);
+      }
+    }
+  }
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

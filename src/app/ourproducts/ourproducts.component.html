@@ -1,0 +1,76 @@
+<app-navbar></app-navbar>
+<app-whatsapp-float></app-whatsapp-float>
+
+<section class="products-section">
+  <h1 class="title fade-in">Our Focus</h1>
+  <div class="carousel" (mouseenter)="pauseCarousel()" (mouseleave)="startCarousel()">
+    <div class="carousel-inner" [style.transform]="getTransform()">
+      <div class="carousel-item" *ngFor="let product of products">
+        <div class="product-card">
+          <div class="image-container">
+            <img [src]="product.image" [alt]="product.name" />
+            <div class="overlay">
+              <h2>{{ product.name }}</h2>
+              <p>{{ product.desc }}</p>
+              <button class="explore-btn">Explore More</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="carousel-dots">
+    <span
+      *ngFor="let p of products; let i = index"
+      [class.active]="i === currentIndex"
+      (click)="goToSlide(i)"
+    ></span>
+  </div>
+</section>
+  <app-products></app-products>
+
+<!-- 🌟 Features Section -->
+<section class="features-section">
+  <h2>Why Choose Our Products?</h2>
+  <div class="features-grid">
+    <div class="feature-card" *ngFor="let feature of features">
+      <i [class]="feature.icon"></i>
+      <h3>{{ feature.title }}</h3>
+      <p>{{ feature.desc }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 🌿 Impact Section -->
+<section class="impact">
+  <h2>Our Positive Impact</h2>
+  <div class="impact-stats">
+    <div>
+      <h3>10K+</h3>
+      <p>Happy Customers</p>
+    </div>
+    <div>
+      <h3>250+</h3>
+      <p>Projects Completed</p>
+    </div>
+    <div>
+      <h3>500M+</h3>
+      <p>Energy Units Saved</p>
+    </div>
+  </div>
+</section>
+
+<!-- 💬 Testimonials -->
+<section class="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-cards">
+    <div class="testimonial" *ngFor="let t of testimonials">
+      <p>"{{ t.quote }}"</p>
+      <h4>— {{ t.author }}</h4>
+    </div>
+  </div>
+</section>
+
+<app-contact id="header#contact"></app-contact>
+<app-footer></app-footer>

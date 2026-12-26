@@ -1,0 +1,46 @@
+<app-navbar></app-navbar>
+<!-- <app-whatsapp-float></app-whatsapp-float> -->
+
+<div class="products-container">
+  <div
+    class="product-card"
+    *ngFor="let product of products"
+    (click)="openProduct(product)"
+  >
+    <div class="image-wrapper">
+      <img
+        [src]="product.image || '../../assets/placeholder.png'"
+        class="dummy-image"
+        alt="product"
+      />
+
+      <span class="badge" *ngIf="product.badge">
+        {{ product.badge }}
+      </span>
+    </div>
+
+    <div class="product-info">
+      <h3 class="product-name">{{ product.name }}</h3>
+      <p class="product-description">{{ product.description }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- 🔍 PRODUCT DETAILS MODAL -->
+<div class="product-modal" *ngIf="selectedProduct">
+  <div class="modal-content">
+    <button class="close-btn" (click)="closeProduct()">×</button>
+
+    <img
+      [src]="selectedProduct.image || '../../assets/placeholder.png'"
+      class="modal-image"
+      alt="product"
+    />
+
+    <h2>{{ selectedProduct.name }}</h2>
+    <p>{{ selectedProduct.description }}</p>
+    <p>{{ selectedProduct.details }}</p>
+  </div>
+</div>
+<app-contact id="header#contact"></app-contact>
+<app-footer></app-footer>
