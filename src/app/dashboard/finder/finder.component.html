@@ -1,0 +1,119 @@
+<section id="finder" class="section section--raised">
+  <div class="wrap">
+    <header appReveal>
+      <h2>✦ Smart Lighting Finder</h2>
+      <p class="lede">Tell us about the space. You get a light, battery and panel size straight away, ready to send for a quote.</p>
+    </header>
+
+    <div class="layout">
+      <div class="questions">
+        <fieldset>
+          <legend>1. Pick your space</legend>
+          <div class="spaces">
+            <button
+              *ngFor="let s of spaces"
+              type="button"
+              class="space"
+              [attr.aria-pressed]="s.id === space.id"
+              (click)="pickSpace(s)"
+            >
+              <app-icon [name]="s.icon"></app-icon>
+              <strong>{{ s.label }}</strong>
+              <span>{{ s.hint }}</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. {{ space.option.label }}</legend>
+          <div class="chips">
+            <button
+              *ngFor="let c of space.option.choices"
+              type="button"
+              class="chip"
+              [attr.aria-pressed]="c.id === option"
+              (click)="setOption(c.id)"
+            >
+              {{ c.label }}
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><label for="finder-amount">3. {{ space.measure.label }}</label></legend>
+          <div class="amount">
+            <button type="button" aria-label="Less" (click)="nudge(-1)">&minus;</button>
+            <output for="finder-amount">{{ amount | number }} <small>{{ space.measure.unit }}</small></output>
+            <button type="button" aria-label="More" (click)="nudge(1)">+</button>
+          </div>
+          <input
+            #range
+            id="finder-amount"
+            type="range"
+            [min]="space.measure.min"
+            [max]="space.measure.max"
+            [step]="space.measure.step"
+            [value]="amount"
+            [style.--fill]="fill"
+            [attr.aria-valuetext]="amount + ' ' + space.measure.unit"
+            (input)="setAmount(range.value)"
+          />
+        </fieldset>
+
+        <fieldset>
+          <legend>4. How long should it stay on?</legend>
+          <div class="chips">
+            <button
+              *ngFor="let b of backupHours"
+              type="button"
+              class="chip"
+              [attr.aria-pressed]="b.hours === hours"
+              (click)="setHours(b.hours)"
+            >
+              {{ b.label }}
+            </button>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="panel result" aria-label="Your recommendation" [ngClass]="'tone-' + result.product.tone">
+        <div class="lamps" aria-hidden="true">
+          <i *ngFor="let l of lamps"></i>
+          <span *ngIf="result.quantity > lamps.length">+{{ result.quantity - lamps.length }}</span>
+        </div>
+
+        <div class="headline" aria-live="polite">
+          <p class="big">{{ result.quantity }} × {{ result.wattage }}W</p>
+          <p>{{ result.product.name }}</p>
+        </div>
+
+        <dl>
+          <div>
+            <dt>Battery, LiFePO4 12.8V</dt>
+            <dd>{{ describePack(result.battery, 'Ah') }}</dd>
+          </div>
+          <div>
+            <dt>Solar panel</dt>
+            <dd>{{ describePack(result.panel, 'W') }}</dd>
+          </div>
+          <div>
+            <dt>Total light load</dt>
+            <dd>{{ result.totalWatts | number }}W</dd>
+          </div>
+        </dl>
+        <p class="scope">
+          {{ result.perLight ? 'Battery and panel sizes are for each light.' : 'One battery bank and panel set runs all the lights.' }}
+        </p>
+
+        <div class="actions">
+          <button type="button" class="btn btn--primary" appMagnetic (click)="requestQuote()">
+            Request {{ result.bulk ? 'Bulk' : 'Retail' }} Quote
+          </button>
+          <a class="btn" [href]="whatsapp" target="_blank" rel="noopener"><app-icon name="chat"></app-icon>Send on WhatsApp</a>
+          <a class="specs" [routerLink]="['/ourallproducts', result.product.slug]">View specs for this light</a>
+        </div>
+        <p class="note">{{ assumptions }}</p>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -20,10 +20,9 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('GES');
   });
 
-  it('should render title', () => {
+  it('should render the router outlet', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('GES app is running!');
+    expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
   });
 });

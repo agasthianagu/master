@@ -1,0 +1,82 @@
+:host { display: block; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(165deg, var(--surface-strong), var(--surface) 60%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.45s;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  background: #141a1f;
+
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--solar);
+  color: var(--on-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+
+.figure {
+  color: var(--accent);
+  font: 800 2.5rem/1 var(--display);
+}
+
+h3 a {
+  text-decoration: none;
+
+  /* The whole card opens the product. */
+  &::after { content: ''; position: absolute; inset: 0; }
+}
+
+.description { flex: 1; color: var(--muted); font-size: 0.95rem; }
+.modes { margin-top: 6px; }
+
+.compare {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 4px 0 -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  &:hover:not(:disabled),
+  &[aria-pressed='true'] { color: var(--accent); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.card:focus-within { border-color: var(--accent); }
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 24px 50px -30px var(--accent);
+
+    .media img { transform: scale(1.05); }
+  }
+}

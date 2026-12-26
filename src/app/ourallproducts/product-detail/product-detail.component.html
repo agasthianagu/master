@@ -1,0 +1,112 @@
+<app-navbar></app-navbar>
+<main *ngIf="product" [ngClass]="'tone-' + product.tone">
+  <section class="top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a routerLink="/ourallproducts">All products</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/ourallproducts" [queryParams]="{ category: product.category }">{{ categoryLabel(product.category) }}</a>
+      </nav>
+
+      <div class="layout">
+        <div class="visual">
+          <figure>
+            <img
+              *ngFor="let key of [image]"
+              [src]="imageUrl(key, 1000)"
+              [alt]="fullName(product)"
+              width="1000"
+              height="800"
+            />
+          </figure>
+          <div class="thumbs" *ngIf="product.images.length > 1">
+            <button
+              *ngFor="let key of product.images; let i = index"
+              type="button"
+              [attr.aria-pressed]="key === image"
+              [attr.aria-label]="'Show photo ' + (i + 1)"
+              (click)="image = key"
+            >
+              <img [src]="imageUrl(key, 480)" alt="" width="84" height="84" />
+            </button>
+          </div>
+        </div>
+
+        <div class="summary">
+          <p class="figure">{{ product.figure }}</p>
+          <h1>{{ product.name }}</h1>
+          <p class="description">{{ product.description }}</p>
+
+          <ul class="pills" *ngIf="pills.length">
+            <li *ngFor="let p of pills">
+              <app-icon [name]="p.icon"></app-icon>
+              <span>{{ p.label }}<strong>{{ p.value }}</strong></span>
+            </li>
+          </ul>
+
+          <p class="available">Available for</p>
+          <ul class="modes">
+            <li *ngFor="let m of product.modes">{{ m === 'Manufacturing' ? 'Manufacturing (OEM/Bulk)' : m }}</li>
+          </ul>
+
+          <div class="chips">
+            <button type="button" class="btn btn--primary" appMagnetic (click)="getQuote()">Get Quote</button>
+            <a class="btn" [href]="whatsapp" target="_blank" rel="noopener"><app-icon name="chat"></app-icon>Ask on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap info">
+    <div class="chips" role="tablist" aria-label="Product information" (keydown)="onTabKey($event)">
+      <button
+        *ngFor="let t of tabs"
+        type="button"
+        class="chip"
+        role="tab"
+        aria-controls="tab-panel"
+        [id]="'tab-' + t.id"
+        [attr.aria-selected]="t.id === tab"
+        [tabindex]="t.id === tab ? 0 : -1"
+        (click)="tab = t.id"
+      >
+        {{ t.label }}
+      </button>
+    </div>
+
+    <div class="panel tab" id="tab-panel" role="tabpanel" tabindex="0" [attr.aria-labelledby]="'tab-' + tab" [ngSwitch]="tab">
+      <div class="specs" *ngSwitchCase="'specs'">
+        <p class="details">{{ product.details }}</p>
+        <div>
+          <dl *ngIf="specs.length">
+            <div *ngFor="let s of specs"><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+          </dl>
+          <p class="note">Need a figure that is not listed here? Ask us and we will confirm it with your quote.</p>
+        </div>
+      </div>
+
+      <ul class="uses" *ngSwitchCase="'applications'">
+        <li *ngFor="let a of product.applications"><app-icon name="check"></app-icon>{{ a }}</li>
+      </ul>
+
+      <div *ngSwitchCase="'installation'">
+        <ol class="steps">
+          <li *ngFor="let s of product.installation">{{ s }}</li>
+        </ol>
+        <p class="note">General guidance only. Follow the label on your unit, and ask a qualified electrician if you are unsure.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>More from our range</h2>
+    <div class="product-grid">
+      <app-product-card *ngFor="let p of related" [product]="p"></app-product-card>
+    </div>
+  </section>
+
+  <app-contact></app-contact>
+</main>
+<app-footer></app-footer>
+<app-whatsapp-float></app-whatsapp-float>

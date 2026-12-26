@@ -1,9 +1,98 @@
-<section class="hero-section">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <h1>GREEN ENERGY SOLUTIONS</h1>
-    <h2>ILLUMINATE YOUR WORLD</h2>
-    <p>Cutting-Edge LED Street Lighting Solutions</p>
-    <a routerLink="/ourallproducts" class="cta-button">Explore Our Products</a>
+<section
+  class="hero"
+  [ngClass]="'tone-' + current.product.tone"
+  [class.paused]="paused || dragging || offscreen"
+  [class.grabbing]="dragging"
+  aria-roledescription="carousel"
+  aria-label="Featured products"
+  (keydown.arrowleft)="step(-1)"
+  (keydown.arrowright)="step(1)"
+>
+  <!-- One glow per tone, cross-faded: cheaper than animating a gradient. -->
+  <div class="ambient" aria-hidden="true">
+    <div
+      *ngFor="let tone of tones"
+      class="glow"
+      [ngClass]="'tone-' + tone"
+      [class.on]="tone === current.product.tone"
+    >
+      <div class="cell"></div>
+      <div class="beam"></div>
+    </div>
+    <div class="floor"></div>
   </div>
+
+  <div class="title">
+    <h1>Green Energy <span>Solutions</span></h1>
+    <p>Illuminate your world with solar and DC lighting, made in Palakkad.</p>
+  </div>
+
+  <div
+    #stage
+    class="stage"
+    (pointerdown)="onDown($event)"
+    (pointermove)="onMove($event)"
+    (pointerup)="onUp()"
+    (pointercancel)="onUp()"
+  >
+    <div class="ring">
+      <div
+        #panel
+        *ngFor="let s of slides; let i = index"
+        class="slide"
+        [class.active]="i === active"
+        (click)="onPanel(i)"
+      >
+        <span class="name" aria-hidden="true">{{ s.title }}</span>
+        <div class="screen">
+          <img
+            [src]="imageUrl(s.image, 480)"
+            [srcset]="imageUrl(s.image, 480) + ' 480w, ' + imageUrl(s.image, 1000) + ' 1000w'"
+            sizes="300px"
+            [alt]="s.title"
+            draggable="false"
+            decoding="async"
+          />
+          <i class="shade"></i>
+        </div>
+        <div class="reflection" aria-hidden="true">
+          <img [src]="imageUrl(s.image, 480)" alt="" draggable="false" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="round" aria-label="Previous product" (click)="step(-1)">
+      <app-icon name="left"></app-icon>
+    </button>
+
+    <div class="dock">
+      <div class="info" [attr.aria-live]="paused ? 'polite' : 'off'">
+        <p class="line">{{ current.line }}</p>
+        <h2>{{ current.title }}</h2>
+        <ul class="modes" aria-label="Available for">
+          <li *ngFor="let m of current.product.modes">{{ m }}</li>
+        </ul>
+      </div>
+      <div class="cta">
+        <a class="btn" [routerLink]="['/ourallproducts', current.product.slug]">View Specs</a>
+        <button type="button" class="btn btn--primary" appMagnetic (click)="getQuote()">Get Quote</button>
+      </div>
+      <div class="timer" aria-hidden="true">
+        <!-- Re-created for each product, which restarts the animation. -->
+        <i *ngFor="let a of [active]" (animationend)="step(1)"></i>
+      </div>
+    </div>
+
+    <button type="button" class="round" aria-label="Next product" (click)="step(1)">
+      <app-icon name="right"></app-icon>
+    </button>
+  </div>
+
+  <button type="button" class="pause" (click)="paused = !paused">
+    <app-icon [name]="paused ? 'play' : 'pause'"></app-icon>
+    {{ paused ? 'Play' : 'Pause' }}
+    <span>{{ active + 1 }} / {{ slides.length }}</span>
+  </button>
 </section>

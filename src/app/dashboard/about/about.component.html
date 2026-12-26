@@ -1,161 +1,61 @@
-<section id="about" class="about-section">
-  <div class="container">
-    <h2>About Green Energy Solutions</h2>
-    <p>
-      At GES, we are committed to pioneering a brighter, more sustainable
-      future. We specialize in high-efficiency, long-lasting LED and solar
-      lighting solutions. From robust DC street lights that illuminate cities to
-      eco-friendly solar lamps for off-grid areas, our products are designed for
-      performance, durability, and minimal environmental impact. Our mission is
-      to provide innovative lighting that saves energy and empowers communities.
+<section id="about" class="section section--raised">
+  <div class="wrap intro">
+    <h2 appReveal>About Green Energy Solutions</h2>
+    <p appReveal>
+      At GES, we are committed to pioneering a brighter, more sustainable future. We specialize in high-efficiency,
+      long-lasting LED and solar lighting solutions. From robust DC street lights that illuminate cities to eco-friendly
+      solar lamps for off-grid areas, our products are designed for performance, durability, and minimal environmental
+      impact. Our mission is to provide innovative lighting that saves energy and empowers communities.
     </p>
   </div>
+
+  <ul class="wrap impact" aria-label="Our Environmental Impact">
+    <li *ngFor="let i of impact" appReveal>
+      <strong>{{ i.figure }}</strong>
+      <span>{{ i.text }}</span>
+    </li>
+  </ul>
 </section>
 
-<!-- 🌞 Highlights Section -->
-<section class="highlights">
-  <h2>Why Choose Green Energy Solutions</h2>
+<section class="section">
+  <div class="wrap">
+    <h2 appReveal>Why Choose Green Energy Solutions</h2>
+    <ul class="highlights">
+      <li *ngFor="let h of highlights" appReveal>
+        <app-icon [name]="h.icon"></app-icon>
+        <h3>{{ h.title }}</h3>
+        <p>{{ h.text }}</p>
+      </li>
+    </ul>
 
-  <div class="highlight-grid">
-    <div class="highlight-card">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/2907/2907480.png"
-        alt="Eco Friendly"
-      />
-      <h3>Eco-Friendly Technology</h3>
-      <p>
-        All our products are designed for energy efficiency and environmental
-        sustainability.
-      </p>
-    </div>
-
-    <div class="highlight-card">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png"
-        alt="Quality"
-      />
-      <h3>Quality & Durability</h3>
-      <p>
-        We use the best materials and advanced engineering to ensure
-        long-lasting performance.
-      </p>
-    </div>
-
-    <div class="highlight-card">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/1034/1034146.png"
-        alt="Support"
-      />
-      <h3>Reliable Support</h3>
-      <p>
-        Our dedicated support team ensures quick assistance and after-sales
-        service.
-      </p>
-    </div>
-
-    <div class="highlight-card">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/2497/2497584.png"
-        alt="Innovation"
-      />
-      <h3>Innovation Driven</h3>
-      <p>
-        We continuously improve our products to stay ahead with cutting-edge
-        energy solutions.
-      </p>
-    </div>
+    <h2 class="how" appReveal>How It Works</h2>
+    <ol class="steps">
+      <li class="panel" *ngFor="let s of steps; let i = index" appReveal>
+        <app-icon [name]="s.icon"></app-icon>
+        <h3>Step {{ i + 1 }}: {{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ⚙️ How It Works Section -->
-<section class="how-it-works">
-  <h2>How It Works</h2>
-  <div class="steps">
-    <div class="step">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/841/841564.png"
-        alt="Consultation"
-      />
-      <h3>Step 1: Consultation</h3>
-      <p>
-        We assess your energy needs and recommend the best sustainable solution
-        for your environment.
-      </p>
+<section class="section section--raised">
+  <div class="wrap">
+    <h2 appReveal>What Our Customers Say</h2>
+    <div class="quotes">
+      <figure *ngFor="let t of testimonials" appReveal>
+        <blockquote>“{{ t.quote }}”</blockquote>
+        <figcaption>{{ t.author }}</figcaption>
+      </figure>
     </div>
-    <div class="step">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/3267/3267850.png"
-        alt="Installation"
-      />
-      <h3>Step 2: Installation</h3>
-      <p>
-        Our certified experts handle the installation quickly and efficiently.
-      </p>
-    </div>
-    <div class="step">
-      <img
-        src="https://cdn-icons-png.flaticon.com/512/1611/1611660.png"
-        alt="Support"
-      />
-      <h3>Step 3: Support</h3>
-      <p>Enjoy lifetime support and maintenance for a worry-free experience.</p>
-    </div>
+
+    <h3 class="trusted">Trusted By</h3>
+    <ul class="partners">
+      <li><img src="assets/glosun.webp" width="120" height="89" alt="Glosun" loading="lazy" /></li>
+      <li><img src="assets/download.jpg" width="275" height="183" alt="RSK Enterprises" loading="lazy" /></li>
+      <li><img src="assets/k.webp" width="1600" height="681" alt="K Tech" loading="lazy" /></li>
+      <li>Narayana Electronics</li>
+      <li>JK Electronics</li>
+    </ul>
   </div>
 </section>
-
-<!-- 🌍 Impact Section -->
-<section class="impact">
-  <h2>Our Environmental Impact</h2>
-  <div class="impact-stats">
-    <div>
-      <h3>500+</h3>
-      <p>Homes powered by solar energy</p>
-    </div>
-    <div>
-      <h3>1200 tons</h3>
-      <p>CO₂ emissions reduced annually</p>
-    </div>
-    <div>
-      <h3>98%</h3>
-      <p>Customer satisfaction rate</p>
-    </div>
-  </div>
-</section>
-
-<app-products></app-products>
-
-<!-- 💬 Testimonials Section -->
-<section class="testimonials">
-  <h2>What Our Customers Say</h2>
-  <div class="testimonial-grid">
-    <div class="testimonial-card">
-      <p>
-        “Switching to Green Energy Solutions cut our electricity bill by 40%!”
-      </p>
-      <h4>- Ramesh, Coustomer...</h4>
-    </div>
-    <div class="testimonial-card">
-      <p>“Reliable service and great support team — highly recommended!”</p>
-      <h4>- Raja, Bright Industries</h4>
-    </div>
-    <div class="testimonial-card">
-      <p>“Sustainable products that truly make a difference.”</p>
-      <h4>- Santhosh , Green Furniture</h4>
-    </div>
-  </div>
-</section>
-
-<!-- 🏆 Partners Section -->
-<section class="partners">
-  <h2>Trusted By</h2>
-  <div class="partner-logos">
-    <img src="../../../assets/glosun.webp" alt="glosun" />
-    <!-- <img src="assets/logos/partner2.png" alt="JK Electronics" /> -->
-    <img src="../../../assets/download.jpg" alt="RSK Enterprises" />
-    <img src="../../../assets/k.webp" alt="k tech" />
-    <!-- <img src="../../../assets/k.webp" alt="Narayan electronics" /> -->
-    <p>Narayana electronics</p>
-    <p>JK Electronics</p>
-  </div>
-</section>
-

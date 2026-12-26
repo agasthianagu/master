@@ -1,0 +1,67 @@
+<section id="contact" class="section section--raised">
+  <div class="wrap grid">
+    <div appReveal>
+      <h2>Contact Us</h2>
+      <p class="lede">Have a query or need a quote? Get in touch with us!</p>
+
+      <ul class="details">
+        <li>
+          <app-icon name="phone"></app-icon>
+          <a [href]="company.phoneHref">{{ company.phoneDisplay }}</a>
+        </li>
+        <li>
+          <app-icon name="mail"></app-icon>
+          <a [href]="'mailto:' + company.email">{{ company.email }}</a>
+        </li>
+        <li>
+          <app-icon name="pin"></app-icon>
+          <span>{{ company.address }}</span>
+        </li>
+      </ul>
+
+      <div class="chips">
+        <a class="btn" [href]="company.phoneHref"><app-icon name="phone"></app-icon>Call now</a>
+        <a class="btn" [href]="whatsapp" target="_blank" rel="noopener"><app-icon name="chat"></app-icon>Enquire on WhatsApp</a>
+        <a class="btn" [href]="company.mapsHref" target="_blank" rel="noopener"><app-icon name="pin"></app-icon>Get directions</a>
+      </div>
+    </div>
+
+    <form class="panel" [formGroup]="form" (ngSubmit)="sendWhatsapp()" novalidate appReveal>
+      <h3>Request a quote</h3>
+
+      <fieldset>
+        <legend>I am buying as</legend>
+        <div class="buyers">
+          <label *ngFor="let b of buyers">
+            <input type="radio" formControlName="buyer" [value]="b" />
+            <span>{{ b }}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <label class="field">
+          <span>Your name</span>
+          <input type="text" formControlName="name" autocomplete="name" [attr.aria-invalid]="invalid('name')" />
+          <small *ngIf="invalid('name')" role="alert">Enter your name.</small>
+        </label>
+        <label class="field">
+          <span>Phone (optional)</span>
+          <input type="tel" formControlName="phone" autocomplete="tel" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>What do you need?</span>
+        <textarea rows="6" formControlName="message" [attr.aria-invalid]="invalid('message')"></textarea>
+        <small *ngIf="invalid('message')" role="alert">Tell us which product or space you need lighting for.</small>
+      </label>
+
+      <div class="chips">
+        <button type="submit" class="btn btn--primary" appMagnetic><app-icon name="chat"></app-icon>Send on WhatsApp</button>
+        <button type="button" class="btn" (click)="sendEmail()"><app-icon name="mail"></app-icon>Send by email</button>
+      </div>
+      <p class="note">This opens WhatsApp or your email app with the message filled in. You press send.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+.chips { margin-block: 32px; }
+.more { margin-top: 32px; }
+app-product-card { animation: rise 0.5s var(--ease) both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}

@@ -1,0 +1,31 @@
+<header [class.open]="menuOpen">
+  <nav class="wrap" aria-label="Main">
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      <img src="assets/optimised/ges-logo.webp" alt="Green Energy Solutions home" width="240" height="94" />
+    </a>
+
+    <ul id="nav-links" class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a></li>
+      <li><a routerLink="/ourallproducts" routerLinkActive="active" (click)="closeMenu()">Our All Products</a></li>
+      <li><a routerLink="/ourproducts" routerLinkActive="active" (click)="closeMenu()">Our Focus</a></li>
+      <li><a routerLink="/aboutus" routerLinkActive="active" (click)="closeMenu()">About Us</a></li>
+      <li><button type="button" (click)="scrollTo('contact')">Contact</button></li>
+    </ul>
+
+    <a class="call" [href]="company.phoneHref" [attr.aria-label]="'Call ' + company.phoneDisplay">
+      <app-icon name="phone"></app-icon><span>{{ company.phoneDisplay }}</span>
+    </a>
+    <a routerLink="/" fragment="finder" class="btn btn--primary finder" (click)="closeMenu()">Find my light</a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-controls="nav-links"
+      [attr.aria-expanded]="menuOpen"
+      [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen ? 'close' : 'menu'"></app-icon>
+    </button>
+  </nav>
+</header>

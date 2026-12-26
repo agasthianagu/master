@@ -1,17 +1,29 @@
 import { Component } from '@angular/core';
+import { whatsappLink } from '../data/company';
 
 @Component({
   selector: 'app-aboutus',
   templateUrl: './aboutus.component.html',
-  styleUrls: ['./aboutus.component.scss']
+  styleUrls: ['./aboutus.component.scss'],
 })
 export class AboutusComponent {
- scrollTo(sectionId: string) {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  readonly values = [
+    { icon: 'bolt', title: 'Innovation', text: 'We believe creativity drives sustainability — always pushing for smarter, cleaner energy.' },
+    { icon: 'shield', title: 'Integrity', text: 'We build trust through transparency, quality, and long-term environmental responsibility.' },
+    { icon: 'leaf', title: 'Impact', text: 'Every light we create aims to reduce carbon footprints and illuminate lives sustainably.' },
+  ];
+
+  readonly team = [
+    { name: 'Manikandan', role: 'Founder & CEO', photo: 'assets/optimised/founder.webp' },
+    { name: 'Agasthian.C.M', role: 'Marketing Lead', photo: 'assets/img_avatar.png' },
+    { name: 'Anal Raj', role: 'Marketing', photo: 'assets/img_avatar.png' },
+  ];
+
+  scrollTo(sectionId: string): void {
+    document.getElementById(sectionId)?.scrollIntoView();
   }
 
-  contactUs() {
-    window.open('https://wa.me/919446727864?text=Hi%20GES!%20I’m%20interested%20in%20your%20sustainable%20lighting%20solutions.', '_blank');
+  contactUs(): void {
+    window.open(whatsappLink('Hi GES! I’m interested in your sustainable lighting solutions.'), '_blank', 'noopener');
   }
 }

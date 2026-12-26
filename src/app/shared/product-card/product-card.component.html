@@ -1,0 +1,36 @@
+<article class="card" [ngClass]="'tone-' + product.tone">
+  <div class="media">
+    <img
+      [src]="imageUrl(product.images[0], 480)"
+      [alt]="fullName(product)"
+      width="480"
+      height="400"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="badge" *ngIf="product.badge">{{ product.badge }}</span>
+  </div>
+
+  <div class="body">
+    <p class="figure">{{ product.figure }}</p>
+    <h3>
+      <a [routerLink]="['/ourallproducts', product.slug]">{{ product.name }}</a>
+    </h3>
+    <p class="description">{{ product.description }}</p>
+    <ul class="modes" aria-label="Available for">
+      <li *ngFor="let mode of product.modes">{{ mode }}</li>
+    </ul>
+    <button
+      *ngIf="comparable"
+      type="button"
+      class="compare"
+      [attr.aria-pressed]="compared"
+      [attr.aria-label]="'Compare ' + fullName(product)"
+      [disabled]="compareFull && !compared"
+      (click)="compareToggle.emit()"
+    >
+      <app-icon [name]="compared ? 'check' : 'compare'"></app-icon>
+      {{ compared ? 'Added to compare' : 'Compare' }}
+    </button>
+  </div>
+</article>

@@ -1,0 +1,23 @@
+.whatsapp-float {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #06210f;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s var(--ease);
+
+  &:hover { transform: scale(1.08); }
+  svg { width: 30px; fill: currentColor; }
+}
+
+/* On phones the hero controls own the bottom of the first screen. */
+@media (max-width: 860px) {
+  :host(.at-top) .whatsapp-float { visibility: hidden; transform: scale(0.6); }
+}

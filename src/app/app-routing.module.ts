@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: '',
+    title: 'Green Energy Solutions, Palakkad, Kerala | Solar & LED Lighting',
     loadChildren: () =>
       import('./dashboard/dashboard.module').then(
         (module) => module.DashboardModule
@@ -17,6 +18,7 @@ const routes: Routes = [
 
   {
     path: 'ourproducts',
+    title: 'Our Focus | Green Energy Solutions, Palakkad',
     loadChildren: () =>
       import('./ourproducts/ourproducts.module').then(
         (module) => module.OurproductsModule
@@ -30,6 +32,7 @@ const routes: Routes = [
 
   {
     path: 'ourallproducts',
+    title: 'Solar and DC Lighting Products | Green Energy Solutions, Palakkad',
     loadChildren: () =>
       import('./ourallproducts/ourallproducts.module').then(
         (module) => module.OurallproductsModule
@@ -43,6 +46,7 @@ const routes: Routes = [
 
   {
     path: 'aboutus',
+    title: 'About Us | Green Energy Solutions, Palakkad',
     loadChildren: () =>
       import('./aboutus/aboutus.module').then((module) => module.AboutusModule),
     data: {
@@ -51,6 +55,8 @@ const routes: Routes = [
       index: 3,
     },
   },
+
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({

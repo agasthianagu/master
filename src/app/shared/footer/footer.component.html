@@ -1,0 +1,28 @@
+<footer>
+  <div class="wrap grid">
+    <div>
+      <p class="name">{{ company.name }}</p>
+      <p>Solar and DC lighting manufacturer, wholesaler and retailer.</p>
+      <address>{{ company.address }}</address>
+    </div>
+
+    <nav aria-label="Products">
+      <h2>Products</h2>
+      <a *ngFor="let c of categories" routerLink="/ourallproducts" [queryParams]="{ category: c.id }">{{ c.label }}</a>
+    </nav>
+
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <a routerLink="/aboutus">About Us</a>
+      <a routerLink="/ourproducts">Our Focus</a>
+      <a routerLink="/" fragment="finder">Smart Lighting Finder</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn" [href]="company.phoneHref"><app-icon name="phone"></app-icon>{{ company.phoneDisplay }}</a>
+      <a class="btn" [href]="whatsapp" target="_blank" rel="noopener"><app-icon name="chat"></app-icon>WhatsApp</a>
+      <a class="btn" [href]="company.mapsHref" target="_blank" rel="noopener"><app-icon name="pin"></app-icon>Directions</a>
+    </div>
+  </div>
+  <p class="wrap legal">&copy; {{ year }} GES - Green Energy Solutions. All Rights Reserved.</p>
+</footer>

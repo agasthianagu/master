@@ -3,16 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { HeaderComponent } from './header/header.component';
 
 const routes: Routes = [
-
-    {
-    path: 'header',
-    component: HeaderComponent,
-  },
-  {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'header',
-  },
+  { path: '', pathMatch: 'full', component: HeaderComponent },
+  // Old home page address, kept so existing links still work.
+  { path: 'header', redirectTo: '' },
 ];
 
 @NgModule({

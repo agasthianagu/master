@@ -1,46 +1,87 @@
 <app-navbar></app-navbar>
-<!-- <app-whatsapp-float></app-whatsapp-float> -->
+<main *ngIf="view$ | async as view">
+  <header class="page-head wrap">
+    <h1>Solar and DC lighting</h1>
+    <p class="lede">Every light, battery and tube we make and supply. Add up to {{ maxCompare }} to compare their specs.</p>
 
-<div class="products-container">
-  <div
-    class="product-card"
-    *ngFor="let product of products"
-    (click)="openProduct(product)"
-  >
-    <div class="image-wrapper">
-      <img
-        [src]="product.image || '../../assets/placeholder.png'"
-        class="dummy-image"
-        alt="product"
-      />
+    <nav class="chips" aria-label="Filter by category">
+      <a
+        class="chip"
+        [routerLink]="[]"
+        [class.on]="!view.category"
+        [attr.aria-current]="!view.category || null"
+      >All products</a>
+      <a
+        *ngFor="let c of categories"
+        class="chip"
+        [routerLink]="[]"
+        [queryParams]="{ category: c.id }"
+        [class.on]="view.category === c.id"
+        [attr.aria-current]="view.category === c.id || null"
+      >{{ c.label }}</a>
+    </nav>
+  </header>
 
-      <span class="badge" *ngIf="product.badge">
-        {{ product.badge }}
-      </span>
+  <!-- The tray sticks to the screen only while the product list is in view. -->
+  <div class="list">
+    <div class="wrap product-grid">
+      <app-product-card
+        *ngFor="let p of view.products; trackBy: trackSlug"
+        [product]="p"
+        [comparable]="true"
+        [compared]="compared.includes(p)"
+        [compareFull]="compared.length >= maxCompare"
+        (compareToggle)="toggleCompare(p)"
+      ></app-product-card>
     </div>
 
-    <div class="product-info">
-      <h3 class="product-name">{{ product.name }}</h3>
-      <p class="product-description">{{ product.description }}</p>
+    <div class="tray" *ngIf="compared.length" role="status">
+      <span>{{ compared.length }} of {{ maxCompare }} picked</span>
+      <button type="button" class="btn" (click)="setCompared([])">Clear</button>
+      <button type="button" class="btn btn--primary" [disabled]="compared.length < 2" (click)="showComparison()">
+        {{ compared.length < 2 ? 'Pick one more' : 'Compare' }}
+      </button>
     </div>
   </div>
-</div>
 
-<!-- 🔍 PRODUCT DETAILS MODAL -->
-<div class="product-modal" *ngIf="selectedProduct">
-  <div class="modal-content">
-    <button class="close-btn" (click)="closeProduct()">×</button>
+  <section id="compare" class="wrap compare" *ngIf="compared.length > 1">
+    <header>
+      <div>
+        <h2>Compare specs</h2>
+        <p class="lede">Highlighted rows are where these products differ.</p>
+      </div>
+      <button type="button" class="btn btn--primary" (click)="quoteCompared()">Get a quote for these</button>
+    </header>
 
-    <img
-      [src]="selectedProduct.image || '../../assets/placeholder.png'"
-      class="modal-image"
-      alt="product"
-    />
+    <div class="panel table" tabindex="0" role="region" aria-label="Spec comparison">
+      <table [style.--columns]="compared.length">
+        <thead>
+          <tr>
+            <td class="label"></td>
+            <th scope="col" *ngFor="let p of compared; trackBy: trackSlug" [ngClass]="'tone-' + p.tone">
+              <div class="photo">
+                <img [src]="imageUrl(p.images[0], 480)" alt="" width="480" height="300" />
+                <button type="button" [attr.aria-label]="'Remove ' + fullName(p)" (click)="toggleCompare(p)">
+                  <app-icon name="close"></app-icon>
+                </button>
+              </div>
+              <strong>{{ p.figure }}</strong>
+              <a [routerLink]="['/ourallproducts', p.slug]">{{ p.name }}</a>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of comparison" [class.differs]="row.differs">
+            <th scope="row" class="label">{{ row.label }}</th>
+            <td *ngFor="let value of row.values" [class.unknown]="!value">{{ value || 'Ask us' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-    <h2>{{ selectedProduct.name }}</h2>
-    <p>{{ selectedProduct.description }}</p>
-    <p>{{ selectedProduct.details }}</p>
-  </div>
-</div>
-<app-contact id="header#contact"></app-contact>
+  <div class="spacer"></div>
+  <app-contact></app-contact>
+</main>
 <app-footer></app-footer>
+<app-whatsapp-float></app-whatsapp-float>

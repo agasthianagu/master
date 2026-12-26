@@ -1,0 +1,29 @@
+<section class="section" aria-labelledby="direct-title">
+  <div class="wrap">
+    <header appReveal>
+      <h2 id="direct-title">Direct from Manufacturer</h2>
+      <p class="lede">
+        We make, supply and support our lights from Ayyapuram, Kalpathy. You deal with the people who build them, so
+        custom orders, factory pricing and warranty support all come from one place.
+      </p>
+    </header>
+
+    <div class="ways">
+      <article class="panel" *ngFor="let w of ways" appReveal>
+        <app-icon [name]="w.icon"></app-icon>
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.text }}</p>
+        <button type="button" (click)="enquire(w)">{{ w.action }}<app-icon name="arrow"></app-icon></button>
+      </article>
+    </div>
+
+    <div class="local panel" appReveal>
+      <app-icon name="pin"></app-icon>
+      <p><strong>Visit us in Palakkad</strong><br />{{ company.address }}</p>
+      <div class="chips">
+        <a class="btn btn--primary" [href]="company.mapsHref" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn" [href]="company.phoneHref"><app-icon name="phone"></app-icon>{{ company.phoneDisplay }}</a>
+      </div>
+    </div>
+  </div>
+</section>

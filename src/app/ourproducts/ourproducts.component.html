@@ -1,76 +1,61 @@
 <app-navbar></app-navbar>
-<app-whatsapp-float></app-whatsapp-float>
+<main>
+  <header class="page-head wrap">
+    <h1>Our Focus</h1>
+    <p class="lede">Five product lines, all built around low-voltage and solar power.</p>
+  </header>
 
-<section class="products-section">
-  <h1 class="title fade-in">Our Focus</h1>
-  <div class="carousel" (mouseenter)="pauseCarousel()" (mouseleave)="startCarousel()">
-    <div class="carousel-inner" [style.transform]="getTransform()">
-      <div class="carousel-item" *ngFor="let product of products">
-        <div class="product-card">
-          <div class="image-container">
-            <img [src]="product.image" [alt]="product.name" />
-            <div class="overlay">
-              <h2>{{ product.name }}</h2>
-              <p>{{ product.desc }}</p>
-              <button class="explore-btn">Explore More</button>
-            </div>
-          </div>
-        </div>
+  <div class="wrap areas">
+    <a
+      *ngFor="let p of products"
+      class="area"
+      [ngClass]="'tone-' + p.tone"
+      [routerLink]="linkFor(p)"
+      [queryParams]="p.category ? { category: p.category } : null"
+      appReveal
+    >
+      <img [src]="imageUrl(p.image, 1000)" alt="" loading="lazy" width="1000" height="800" />
+      <div>
+        <h2>{{ p.name }}</h2>
+        <p>{{ p.desc }}</p>
+        <span>Explore More <app-icon name="arrow"></app-icon></span>
       </div>
-    </div>
+    </a>
   </div>
 
-  <div class="carousel-dots">
-    <span
-      *ngFor="let p of products; let i = index"
-      [class.active]="i === currentIndex"
-      (click)="goToSlide(i)"
-    ></span>
-  </div>
-</section>
   <app-products></app-products>
 
-<!-- 🌟 Features Section -->
-<section class="features-section">
-  <h2>Why Choose Our Products?</h2>
-  <div class="features-grid">
-    <div class="feature-card" *ngFor="let feature of features">
-      <i [class]="feature.icon"></i>
-      <h3>{{ feature.title }}</h3>
-      <p>{{ feature.desc }}</p>
-    </div>
-  </div>
-</section>
+  <section class="section section--raised">
+    <div class="wrap">
+      <h2 appReveal>Why Choose Our Products?</h2>
+      <ul class="three">
+        <li *ngFor="let f of features" appReveal>
+          <app-icon [name]="f.icon"></app-icon>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.desc }}</p>
+        </li>
+      </ul>
 
-<!-- 🌿 Impact Section -->
-<section class="impact">
-  <h2>Our Positive Impact</h2>
-  <div class="impact-stats">
-    <div>
-      <h3>10K+</h3>
-      <p>Happy Customers</p>
+      <h2 class="gap" appReveal>Our Positive Impact</h2>
+      <ul class="three impact">
+        <li *ngFor="let i of impact" appReveal><strong>{{ i.figure }}</strong>{{ i.text }}</li>
+      </ul>
     </div>
-    <div>
-      <h3>250+</h3>
-      <p>Projects Completed</p>
-    </div>
-    <div>
-      <h3>500M+</h3>
-      <p>Energy Units Saved</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- 💬 Testimonials -->
-<section class="testimonials">
-  <h2>What Our Clients Say</h2>
-  <div class="testimonial-cards">
-    <div class="testimonial" *ngFor="let t of testimonials">
-      <p>"{{ t.quote }}"</p>
-      <h4>— {{ t.author }}</h4>
+  <section class="section">
+    <div class="wrap">
+      <h2 appReveal>What Our Clients Say</h2>
+      <div class="three">
+        <figure *ngFor="let t of testimonials" appReveal>
+          <blockquote>“{{ t.quote }}”</blockquote>
+          <figcaption>{{ t.author }}</figcaption>
+        </figure>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<app-contact id="header#contact"></app-contact>
+  <app-contact></app-contact>
+</main>
 <app-footer></app-footer>
+<app-whatsapp-float></app-whatsapp-float>

@@ -1,66 +1,238 @@
-.hero-section {
-  background-image: url('/assets/bulbbg.png');
-  background-size: cover;
-  background-position: center;
-  height: 90vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: white;
+.hero {
+  --panel: clamp(140px, min(44vw, 26svh), 250px);
+  /* Room above the ring's centre for half a panel plus the product names. */
+  --ring-center: calc(var(--panel) * 0.7 + 40px);
   position: relative;
-  margin-top: 70px; /* To offset fixed header */
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: max(100vh, 660px);
+  min-height: max(100svh, 660px);
+  padding: calc(var(--nav-height) + clamp(18px, 4.5svh, 52px)) 0 18px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.hero-overlay {
-  position: absolute;
+.ambient, .glow, .cell, .beam, .floor { position: absolute; pointer-events: none; }
+.ambient { inset: 0; z-index: -1; }
+
+.glow {
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(75% 60% at 50% 0, color-mix(in srgb, var(--accent) 24%, transparent), transparent 75%),
+    radial-gradient(45% 38% at 50% 66%, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
+  transition: opacity 0.9s ease;
+
+  &.on { opacity: 1; }
+}
+
+/* A round solar cell, lit from below like a sun. */
+.cell {
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.6);
+  left: 50%;
+  width: clamp(330px, 40vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -80%);
+  background: linear-gradient(rgba(9, 12, 15, 0.35) 2px, transparent 2px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, rgba(9, 12, 15, 0.35) 2px, transparent 2px) 0 0 / 12.5% 100%,
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--accent) 62%, var(--bg)), color-mix(in srgb, var(--accent) 22%, var(--bg)) 60%);
+  box-shadow: 0 0 120px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-.hero-content {
+.beam {
+  top: 8%;
+  left: 50%;
+  width: clamp(340px, 38vw, 560px);
+  height: 68%;
+  transform: translateX(-50%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background: linear-gradient(color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+}
+
+.floor {
+  inset: 70% 0 0;
+  background: repeating-linear-gradient(rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 9px),
+    linear-gradient(transparent, var(--bg) 85%);
+}
+
+.title {
   position: relative;
-  z-index: 2;
-  padding: 1rem;
+  padding-inline: 20px;
+  text-align: center;
+
+  h1 { font-size: clamp(2.6rem, min(7.5vw, 10svh), 5.75rem); font-weight: 900; text-transform: uppercase; text-shadow: 0 2px 28px rgba(9, 12, 15, 0.75); }
+  p { margin-top: 10px; font-size: clamp(1rem, 1.5vw, 1.15rem); text-shadow: 0 1px 10px var(--bg), 0 0 4px var(--bg); text-wrap: balance; }
 }
 
-.hero-content h1 {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
-  letter-spacing: 2px;
+.stage {
+  position: relative;
+  min-height: calc(var(--ring-center) + var(--panel) * 0.82);
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.hero-content p {
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
-  font-weight: 300;
+.grabbing .stage { cursor: grabbing; }
+.ring { position: absolute; top: max(var(--ring-center), 48%); left: 50%; transform-style: preserve-3d; }
+
+.slide {
+  position: absolute;
+  width: var(--panel);
+  height: calc(var(--panel) * 1.22);
+  margin: calc(var(--panel) * -0.61) 0 0 calc(var(--panel) / -2);
+  will-change: transform, opacity;
 }
 
-.cta-button {
-  background-color: var(--accent-color);
-  color: white;
-  padding: 1rem 2rem;
-  text-decoration: none;
-  border-radius: 5px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+.name {
+  position: absolute;
+  inset: auto -20px calc(100% + 10px);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity 0.3s;
 }
 
-.cta-button:hover {
-  background-color: #2e8c2e;
-  transform: translateY(-3px);
-}
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #141a1f;
 
-/* Responsive */
-@media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 2.5rem;
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    transition: border-color 0.4s;
   }
-  .hero-content p {
-    font-size: 1rem;
-  }
+}
+
+.shade { position: absolute; inset: 0; background: var(--bg); opacity: 0.5; }
+
+.active {
+  /* The panel below already names the front product. */
+  .name { opacity: 0; }
+  .screen { box-shadow: 0 0 46px -4px var(--accent); }
+  .screen::after { border-color: var(--accent); }
+}
+
+.reflection {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto;
+  height: 45%;
+  overflow: hidden;
+  opacity: 0.32;
+
+  img { width: 100%; height: calc(var(--panel) * 1.22); object-fit: cover; transform: scaleY(-1); }
+  &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent, var(--bg)); }
+}
+
+.controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-inline: 20px;
+}
+
+.round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(9, 12, 15, 0.7);
+  transition: border-color 0.2s;
+
+  &:hover { border-color: var(--accent); }
+}
+
+.dock {
+  position: relative;
+  display: flex;
+  flex: 0 1 680px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+  padding: 18px 24px 22px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(9, 12, 15, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px -30px var(--accent);
+
+  h2 { margin-block: 4px 10px; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+}
+
+.line { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
+.cta { display: flex; flex: none; gap: 10px; }
+
+.timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--line);
+
+  i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: fill 5.2s linear both; }
+}
+
+.paused .timer i,
+.dock:hover .timer i,
+.hero:has(:focus-visible) .timer i { animation-play-state: paused; }
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+}
+
+.pause {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+
+  span { margin-left: 8px; font-variant-numeric: tabular-nums; }
+  &:hover { color: var(--text); }
+}
+
+@media (max-width: 760px) {
+  .controls { gap: 0; }
+  .round { display: none; }
+  .dock { flex: 1; flex-direction: column; align-items: stretch; gap: 14px; padding: 16px 18px 20px; }
+  .cta .btn { flex: 1; }
+}
+
+/* Laptops with a short browser window. */
+@media (min-width: 761px) and (max-height: 780px) {
+  .hero { --panel: clamp(140px, 25svh, 190px); min-height: max(100svh, 600px); padding-top: calc(var(--nav-height) + 20px); padding-bottom: 4px; }
+  .title h1 { font-size: clamp(2.6rem, 9svh, 4.25rem); }
+  .title p { margin-top: 6px; }
+  .dock { padding-block: 12px 16px; }
+  .dock h2 { margin-block: 2px 0; }
+  .dock .modes { display: none; }
+}
+
+/* The timer drives auto-rotation, so reduced motion turns it off entirely. */
+@media (prefers-reduced-motion: reduce) {
+  .timer i { animation: none; }
+  .pause app-icon { display: none; }
 }

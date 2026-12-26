@@ -1,0 +1,29 @@
+<section id="products" class="section">
+  <div class="wrap">
+    <header appReveal>
+      <h2>Our Solutions</h2>
+      <p class="lede" aria-live="polite">{{ active.blurb }}</p>
+    </header>
+
+    <div class="chips" role="group" aria-label="Filter by category">
+      <button
+        *ngFor="let c of filters"
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="c.id === active.id"
+        (click)="active = c"
+      >
+        {{ c.label }}
+      </button>
+    </div>
+
+    <div class="product-grid">
+      <app-product-card *ngFor="let p of visible; trackBy: trackSlug" [product]="p"></app-product-card>
+    </div>
+
+    <a class="btn more" routerLink="/ourallproducts" [queryParams]="active.id ? { category: active.id } : null">
+      {{ active.id ? 'Compare in the full catalogue' : 'See and compare all products' }}
+      <app-icon name="arrow"></app-icon>
+    </a>
+  </div>
+</section>
